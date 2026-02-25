@@ -1,0 +1,132 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "circulation_agent",
+        "type": "Agent",
+        "label": "Circulation Agent",
+        "nodeCategory": "agent",
+        "agent": {
+          "agent_id": "699f481c7bc083b7c8698410",
+          "name": "Circulation Agent",
+          "description": "Processes book checkouts and returns — validates member eligibility, checks for existing holds on the title, calculates due dates, flags overdue items, and confirms the transaction",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "capabilities": {
+            "image_output": false,
+            "voice": false,
+            "file_output": false,
+            "knowledge_base": false
+          },
+          "response_schema": {
+            "transaction_type": "string",
+            "status": "string",
+            "book_id": "string",
+            "book_title": "string",
+            "member_id": "string",
+            "member_name": "string",
+            "checkout_date": "string",
+            "due_date": "string",
+            "return_date": "string",
+            "is_overdue": "boolean",
+            "days_overdue": "number",
+            "fine_amount": "number",
+            "has_pending_holds": "boolean",
+            "active_loans_count": "number",
+            "message": "string",
+            "warnings": "string"
+          }
+        }
+      },
+      {
+        "id": "reservation_agent",
+        "type": "Agent",
+        "label": "Reservation Agent",
+        "nodeCategory": "agent",
+        "agent": {
+          "agent_id": "699f481c2dab7a71fbe17e24",
+          "name": "Reservation Agent",
+          "description": "Manages book reservation and hold queue — checks real-time availability, places holds, assigns queue position, and notifies when a held book becomes available",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "capabilities": {
+            "image_output": false,
+            "voice": false,
+            "file_output": false,
+            "knowledge_base": false
+          },
+          "response_schema": {
+            "action_type": "string",
+            "status": "string",
+            "book_title": "string",
+            "author": "string",
+            "isbn": "string",
+            "availability": "string",
+            "queue_position": "number",
+            "total_in_queue": "number",
+            "estimated_wait_days": "number",
+            "current_due_date": "string",
+            "hold_placed_date": "string",
+            "pickup_deadline": "string",
+            "message": "string",
+            "search_results_count": "number"
+          }
+        }
+      },
+      {
+        "id": "library_assistant_agent",
+        "type": "Agent",
+        "label": "Library Assistant Agent",
+        "nodeCategory": "agent",
+        "agent": {
+          "agent_id": "699f481df2130afa9fdb131b",
+          "name": "Library Assistant Agent",
+          "description": "Conversational AI assistant that answers questions about circulation policies, loan limits, fine rules, and general library FAQs using the library knowledge base",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 0.95,
+          "capabilities": {
+            "image_output": false,
+            "voice": false,
+            "file_output": false,
+            "knowledge_base": true
+          },
+          "rag_id": "699f47e8f572c99c0ffb748c",
+          "rag_name": "libraflowlibrarypoliciesqpp4",
+          "response_schema": {
+            "answer": "string",
+            "policy_reference": "string",
+            "category": "string",
+            "related_topics": "string",
+            "confidence": "string"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "circulation_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "reservation_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "library_assistant_agent"
+      }
+    ]
+  }
+}

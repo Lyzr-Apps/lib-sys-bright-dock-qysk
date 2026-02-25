@@ -1,0 +1,22 @@
+{
+  "agent_name": "Library Assistant Agent",
+  "agent_id": "699f481df2130afa9fdb131b",
+  "description": "Conversational AI assistant that answers questions about circulation policies, loan limits, fine rules, and general library FAQs using the library knowledge base",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "answer": "string",
+    "policy_reference": "string",
+    "category": "string",
+    "related_topics": "string",
+    "confidence": "string"
+  },
+  "example_response": {
+    "answer": "The assistant's response to the user's question",
+    "policy_reference": "Specific policy or rule referenced in the answer",
+    "category": "Category of the question: circulation, fines, holds, general",
+    "related_topics": "Comma-separated list of related topics the user might want to know about",
+    "confidence": "high, medium, or low confidence in the answer"
+  }
+}

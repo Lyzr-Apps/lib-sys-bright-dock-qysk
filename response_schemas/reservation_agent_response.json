@@ -1,0 +1,40 @@
+{
+  "agent_name": "Reservation Agent",
+  "agent_id": "699f481c2dab7a71fbe17e24",
+  "description": "Manages book reservation and hold queue \u2014 checks real-time availability, places holds, assigns queue position, and notifies when a held book becomes available",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action_type": "string",
+    "status": "string",
+    "book_title": "string",
+    "author": "string",
+    "isbn": "string",
+    "availability": "string",
+    "queue_position": "number",
+    "total_in_queue": "number",
+    "estimated_wait_days": "number",
+    "current_due_date": "string",
+    "hold_placed_date": "string",
+    "pickup_deadline": "string",
+    "message": "string",
+    "search_results_count": "number"
+  },
+  "example_response": {
+    "action_type": "PLACE_HOLD, SEARCH, or CHECK_STATUS",
+    "status": "success, error, or info",
+    "book_title": "Title of the book",
+    "author": "Author of the book",
+    "isbn": "ISBN of the book",
+    "availability": "available, checked_out, or on_hold",
+    "queue_position": 0,
+    "total_in_queue": 0,
+    "estimated_wait_days": 0,
+    "current_due_date": "When the book is currently due back",
+    "hold_placed_date": "Date the hold was placed",
+    "pickup_deadline": "Deadline to pick up once available",
+    "message": "Human-readable status message",
+    "search_results_count": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "circulation_agent": {
+      "agent_id": "699f481c7bc083b7c8698410",
+      "name": "Circulation Agent"
+    },
+    "reservation_agent": {
+      "agent_id": "699f481c2dab7a71fbe17e24",
+      "name": "Reservation Agent"
+    },
+    "library_assistant_agent": {
+      "agent_id": "699f481df2130afa9fdb131b",
+      "name": "Library Assistant Agent",
+      "rag_id": "699f47e8f572c99c0ffb748c",
+      "rag_name": "libraflowlibrarypoliciesqpp4"
+    }
+  }
+}
